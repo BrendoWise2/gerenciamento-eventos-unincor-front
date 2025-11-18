@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variáveis de cores personalizadas */
+:root {
+    --green-accent: #00e676;
+    --dark-green-detail: #008f57;
+    --navy-text-bg: #0a3d4d;
+    --light-background: #f4f7fa;
+    --navy: #023047;
+}
+
+/* Aplicar fontes e cores globais */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-background);
+    color: var(--navy);
+}

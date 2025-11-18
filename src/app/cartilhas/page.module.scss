@@ -1,0 +1,306 @@
+.cartilhasPage {
+    min-height: 100vh;
+    background-color: var(--light-background);
+    font-family: "Inter", sans-serif;
+    color: var(--navy-text-bg);
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid #e5e7eb;
+
+    .headerContent {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--navy-text-bg);
+            cursor: pointer;
+
+            .green {
+                color: var(--green-accent);
+            }
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+
+            span {
+                color: #4b5563;
+                cursor: pointer;
+                transition: 0.2s;
+
+                &:hover {
+                    color: #111827;
+                }
+            }
+
+            .searchBox {
+                position: relative;
+
+                input {
+                    background: #f3f4f6;
+                    border: 1px solid #d1d5db;
+                    padding: 0.5rem 2rem 0.5rem 0.75rem;
+                    border-radius: 8px;
+                    width: 12rem;
+                    transition: 0.3s;
+                    color: #111827;
+
+                    &:focus {
+                        border-color: var(--green-accent);
+                        outline: none;
+                    }
+                }
+
+                svg {
+                    position: absolute;
+                    right: 0.5rem;
+                    top: 0.5rem;
+                    width: 20px;
+                    height: 20px;
+                    color: #6b7280;
+                }
+            }
+        }
+    }
+
+    .filterBar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        background: #f9fafb;
+        padding: 0.75rem;
+        margin-top: 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        max-width: 1280px;
+        margin-inline: auto;
+
+        select {
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 0.9rem;
+            background: white;
+            color: #111827;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+
+            &:focus {
+                border-color: var(--green-accent);
+                outline: none;
+            }
+        }
+    }
+}
+
+/* ===== ALPHABET FILTER ===== */
+.alphabetContainer {
+    background-color: white;
+    padding: 0.75rem;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    .alphabet {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        justify-content: center;
+
+        .letter {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            border: none;
+            background-color: #f3f4f6;
+            color: var(--navy-text-bg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+            &:hover {
+                background-color: #dcfce7;
+            }
+
+            &.active {
+                background-color: var(--green-accent);
+                color: white;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            }
+        }
+    }
+}
+
+/* ===== GRID ===== */
+.gridContainer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==== CARD COM ANIMAÇÃO + EFEITO DE BRILHO ==== */
+.card {
+    background: #ffffff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.6s ease both;
+    animation-delay: calc(var(--i) * 0.08s);
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+        .overlay {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        img {
+            transform: scale(1.07);
+            filter: brightness(0.85);
+        }
+
+        .shine {
+            transform: translateX(150%);
+            opacity: 0.7;
+        }
+    }
+
+    .imageContainer {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        border-bottom: 1px solid #e5e7eb;
+
+        .cardImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        /* Reflexo/brilho */
+        .shine {
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    rgba(255, 255, 255, 0) 100%);
+            transform: translateX(0);
+            transition: transform 0.6s ease, opacity 0.6s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Botão "Abrir PDF" */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+
+            span {
+                background-color: var(--green-accent);
+                color: white;
+                font-weight: 600;
+                padding: 0.6rem 1.4rem;
+                border-radius: 9999px;
+                font-size: 0.95rem;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+                transition: background-color 0.3s ease;
+
+                &:hover {
+                    background-color: #00c870;
+                }
+            }
+        }
+    }
+
+    .cardContent {
+        padding: 1rem 1.2rem;
+
+        .cardTitle {
+            font-weight: 700;
+            color: var(--navy-text-bg);
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid #00c870;
+            box-shadow: 1px 1px 7px #00c870;
+            border-radius: 20px;
+            background-color: #dcfce7;
+        }
+
+        .cardAuthor {
+            font-size: 0.9rem;
+            color: var(--dark-green-detail);
+            margin-bottom: 0.3rem;
+
+            span {
+                color: #374151;
+                font-weight: 500;
+            }
+        }
+
+        .cardDate {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+    }
+}

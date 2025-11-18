@@ -1,0 +1,210 @@
+/* ======== Página principal ======== */
+.pageContainer {
+    min-height: 100vh;
+    background-color: var(--light-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow-x: hidden;
+    /* evita barra de rolagem lateral */
+}
+
+/* ======== Card principal ======== */
+.card {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    &:hover {
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 1200px) {
+        max-width: 550px;
+    }
+
+    @media (max-width: 992px) {
+        max-width: 500px;
+    }
+
+    @media (max-width: 768px) {
+        max-width: 90%;
+    }
+
+    @media (max-width: 480px) {
+        max-width: 95%;
+        border-radius: 0.8rem;
+    }
+}
+
+/* ======== Cabeçalho ======== */
+.header {
+    background-color: var(--navy-text-bg);
+    text-align: center;
+    padding: 2rem 1rem;
+
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fff;
+        margin: 0;
+
+        .green {
+            color: var(--green-accent);
+        }
+    }
+
+    p {
+        color: #d1d5db;
+        margin-top: 0.5rem;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/* ======== Formulário ======== */
+.formContainer {
+    padding: 2rem 3rem;
+    width: 100%;
+    margin: 0 auto;
+
+    h2 {
+        font-size: 1.8rem;
+        color: var(--navy);
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+        padding: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        padding: 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+        padding: 1.2rem;
+    }
+}
+
+/* ======== Campo ======== */
+.formGroup {
+    margin-bottom: 1rem;
+    width: 100%;
+
+    label {
+        display: block;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--navy);
+        margin-bottom: 0.3rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        color: var(--navy);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        box-sizing: border-box;
+
+        &:focus {
+            outline: none;
+            border-color: var(--green-accent);
+            box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.25);
+        }
+    }
+
+    @media (max-width: 480px) {
+        input {
+            font-size: 0.95rem;
+            padding: 0.9rem;
+        }
+    }
+}
+
+/* ======== Botão ======== */
+.submitBtn {
+    background-color: var(--green-accent);
+    color: #fff;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 230, 118, 0.3);
+    margin-top: 0.5rem;
+    width: 100%;
+
+    &:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.95rem;
+        padding: 0.9rem;
+    }
+}
+
+/* ======== Rodapé ======== */
+.footer {
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+    color: var(--navy);
+
+    .loginLink {
+        color: var(--green-accent);
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.85rem;
+    }
+}
+
+/* ======== Responsividade extra ======== */
+@media (min-width: 1400px) {
+    .card {
+        max-width: 600px;
+    }
+
+    .formContainer {
+        padding: 3rem 4rem;
+    }
+}
