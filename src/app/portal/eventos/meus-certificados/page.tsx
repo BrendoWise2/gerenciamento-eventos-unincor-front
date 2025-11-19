@@ -60,7 +60,8 @@ export default function CertificadosPage() {
             );
 
             // Abre o PDF gerado diretamente no navegador
-            window.open("/" + response.data.file, "_blank");
+            window.open(response.data.url, "_blank");
+
 
         } catch (error) {
             console.log(error);

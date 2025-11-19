@@ -21,7 +21,17 @@ export default function UsuariosPage() {
                         <Plus size={20} />
                         Cadastrar Novo Usuário
                     </button>
+
+
                 </div>
+
+                <button
+                    className={styles.btnBack}
+                    onClick={() => router.push("/dashboard")}
+                >
+                    <Plus size={20} />
+                    Voltar
+                </button>
             </div>
 
         </div>
