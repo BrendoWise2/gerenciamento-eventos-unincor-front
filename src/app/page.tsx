@@ -1,4 +1,4 @@
-import Login from "./login/page";
+import Login from "./public/login/page";
 
 
 // Esta página principal apenas renderiza o seu componente de Login.

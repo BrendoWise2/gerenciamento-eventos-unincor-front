@@ -225,6 +225,30 @@
     cursor: not-allowed;
 }
 
+.menuGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+
+    button {
+        background: #12d238ff;
+        padding: 18px;
+        color: #fff;
+        border-radius: 10px;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+}
+
+
+
 /* ===== RESPONSIVIDADE ===== */
 @media (max-width: 768px) {
     .headerContent {
