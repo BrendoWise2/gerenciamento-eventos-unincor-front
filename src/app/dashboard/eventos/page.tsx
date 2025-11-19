@@ -17,37 +17,82 @@ interface Evento {
     create_at: string;
 }
 
+interface Categoria {
+    id: string;
+    name: string;
+}
+
 export default function EventosPage() {
     const router = useRouter();
 
     const [eventos, setEventos] = useState<Evento[]>([]);
+    const [categorias, setCategorias] = useState<Categoria[]>([]);
+
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedYear, setSelectedYear] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("");
+    const [selectedVacancy, setSelectedVacancy] = useState("");
+    const [selectedSort, setSelectedSort] = useState("recentes");
 
+    // ⬇ CARREGAR EVENTOS
     async function carregarEventos() {
         try {
             const response = await api.get("/listAllEvents");
-            console.log("EVENTOS:", response.data);
             setEventos(response.data);
         } catch (error) {
             console.error("Erro ao buscar eventos:", error);
         }
     }
 
+    // ⬇ CARREGAR CATEGORIAS (nome e id)
+    async function carregarCategorias() {
+        try {
+            const response = await api.get("/listCategory");
+            setCategorias(response.data);
+        } catch (error) {
+            console.error("Erro ao buscar categorias:", error);
+        }
+    }
+
     useEffect(() => {
         carregarEventos();
+        carregarCategorias();
     }, []);
 
+    // ⬇ Converter ID → Nome da categoria
+    function getCategoryName(id: string) {
+        const c = categorias.find((cat) => cat.id === id);
+        return c ? c.name : "Categoria desconhecida";
+    }
+
+    // Lista dinâmica de anos
     const anos = Array.from(
         new Set(eventos.map((ev) => new Date(ev.date).getFullYear()))
     ).sort((a, b) => b - a);
 
+    // FILTROS
     const eventosFiltrados = eventos
+        // Ano
         .filter((ev) => {
             if (!selectedYear) return true;
-            const year = new Date(ev.date).getFullYear();
-            return String(year) === selectedYear;
+            return String(new Date(ev.date).getFullYear()) === selectedYear;
         })
+
+        // Categoria
+        .filter((ev) => {
+            if (!selectedCategory) return true;
+            return ev.categoryId === selectedCategory;
+        })
+
+        // Vagas
+        .filter((ev) => {
+            if (!selectedVacancy) return true;
+            if (selectedVacancy === "com") return ev.vacancies > 0;
+            if (selectedVacancy === "sem") return ev.vacancies === 0;
+            return true;
+        })
+
+        // Busca
         .filter((ev) => {
             const term = searchTerm.toLowerCase();
             return (
@@ -55,10 +100,28 @@ export default function EventosPage() {
                 ev.description.toLowerCase().includes(term) ||
                 ev.location.toLowerCase().includes(term)
             );
+        })
+
+        // Ordenação
+        .sort((a, b) => {
+            if (selectedSort === "recentes") {
+                return new Date(b.date).getTime() - new Date(a.date).getTime();
+            }
+            if (selectedSort === "antigos") {
+                return new Date(a.date).getTime() - new Date(b.date).getTime();
+            }
+            if (selectedSort === "az") {
+                return a.title.localeCompare(b.title);
+            }
+            if (selectedSort === "za") {
+                return b.title.localeCompare(a.title);
+            }
+            return 0;
         });
 
     return (
         <div className={styles.cartilhasPage}>
+
             {/* HEADER */}
             <header className={styles.header}>
                 <div className={styles.headerContent}>
@@ -67,7 +130,7 @@ export default function EventosPage() {
                     </h1>
 
                     <div className={styles.nav}>
-                        <span>Dashboard</span>
+                        <span onClick={() => router.push("/dashboard")}>Dashboard</span>
 
                         <div className={styles.searchBox}>
                             <input
@@ -75,24 +138,19 @@ export default function EventosPage() {
                                 placeholder="Buscar evento..."
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                                />
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
                     </div>
                 </div>
 
+                {/* FILTROS */}
                 <div className={styles.filterBar}>
+
+                    {/* ANO */}
                     <select onChange={(e) => setSelectedYear(e.target.value)}>
                         <option value="">Todos os Anos</option>
                         {anos.map((y) => (
@@ -101,6 +159,32 @@ export default function EventosPage() {
                             </option>
                         ))}
                     </select>
+
+                    {/* CATEGORIA */}
+                    <select onChange={(e) => setSelectedCategory(e.target.value)}>
+                        <option value="">Todas Categorias</option>
+                        {categorias.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                                {cat.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    {/* VAGAS */}
+                    <select onChange={(e) => setSelectedVacancy(e.target.value)}>
+                        <option value="">Vagas (Todos)</option>
+                        <option value="com">Com Vagas</option>
+                        <option value="sem">Sem Vagas</option>
+                    </select>
+
+                    {/* ORDENAR */}
+                    <select onChange={(e) => setSelectedSort(e.target.value)}>
+                        <option value="recentes">Mais recentes</option>
+                        <option value="antigos">Mais antigos</option>
+                        <option value="az">Título A-Z</option>
+                        <option value="za">Título Z-A</option>
+                    </select>
+
                 </div>
             </header>
 
@@ -118,7 +202,6 @@ export default function EventosPage() {
                                 }
                             >
                                 <div className={styles.imageContainer}>
-
                                     <img
                                         src={
                                             ev.banner
@@ -144,8 +227,7 @@ export default function EventosPage() {
                                     <h3 className={styles.cardTitle}>{ev.title}</h3>
 
                                     <p className={styles.cardDate}>
-                                        Data:{" "}
-                                        {new Date(ev.date).toLocaleDateString("pt-BR")}
+                                        Data: {new Date(ev.date).toLocaleDateString("pt-BR")}
                                     </p>
 
                                     <p className={styles.cardLocation}>
@@ -157,15 +239,14 @@ export default function EventosPage() {
                                     </p>
 
                                     <p className={styles.cardCategory}>
-                                        Categoria ID: <span>{ev.categoryId}</span>
+                                        Categoria:{" "}
+                                        <span>{getCategoryName(ev.categoryId)}</span>
                                     </p>
                                 </div>
                             </div>
                         ))
                     ) : (
-                        <p className={styles.emptyText}>
-                            Nenhum evento encontrado.
-                        </p>
+                        <p className={styles.emptyText}>Nenhum evento encontrado.</p>
                     )}
                 </div>
             </main>
