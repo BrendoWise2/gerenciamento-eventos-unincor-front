@@ -4,14 +4,14 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "placehold.co", // ✅ permite imagens do placeholder
-        pathname: "/**", // 👈 importante para permitir qualquer caminho
+        hostname: "placehold.co",
+        pathname: "/**",
       },
       {
         protocol: "http",
-        hostname: "localhost", // ✅ backend local
-        port: "3000",           // 👈 porta do seu servidor Node
-        pathname: "/**",        // 👈 necessário para aceitar /uploads/**
+        hostname: "localhost",
+        port: "3333",             // 🔥 porta correta do backend
+        pathname: "/files/images/**", // 🔥 path correto onde estão os banners
       },
     ],
   },

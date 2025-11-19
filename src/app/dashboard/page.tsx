@@ -1,5 +1,5 @@
 "use client";
-import styles from "./page.module.scss";
+import styles from "../dashboard/page.module.scss";
 import { useRouter } from "next/navigation";
 import { deleteCookie } from "cookies-next";
 
